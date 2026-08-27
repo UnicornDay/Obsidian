@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Beginner’s Guide to Codex</title>
+  <title>A Beginner’s Guide to Codex — OpenAI on Windows</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-gradient: radial-gradient(circle at 50% 0%, #1e1e2f 0%, #0d0d15 100%);
-      --card-bg: rgba(26, 26, 39, 0.85);
+      --bg-gradient: radial-gradient(circle at 50% 0%, #1a1b2e 0%, #0a0b10 100%);
+      --card-bg: rgba(23, 24, 38, 0.85);
       --card-border: rgba(255, 255, 255, 0.08);
       --accent: #6366f1;
       --accent-hover: #818cf8;
@@ -18,9 +18,10 @@
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --text-dim: #6b7280;
-      --tag-bg: rgba(99, 102, 241, 0.15);
-      --tag-border: rgba(99, 102, 241, 0.3);
-      --step-bg: rgba(15, 23, 42, 0.6);
+      --tag-bg: rgba(99, 102, 241, 0.12);
+      --tag-border: rgba(99, 102, 241, 0.25);
+      --step-bg: rgba(15, 23, 42, 0.65);
+      --code-bg: #0f172a;
     }
 
     * {
@@ -36,210 +37,346 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 40px 20px;
-      line-height: 1.6;
+      padding: 50px 20px;
+      line-height: 1.7;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 860px;
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 36px;
     }
 
+    /* Header */
     header {
       text-align: center;
-      padding-bottom: 8px;
+      padding-bottom: 12px;
     }
 
     .badge-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
+      gap: 8px;
+      padding: 6px 16px;
       border-radius: 9999px;
       background: var(--tag-bg);
       border: 1px solid var(--tag-border);
       color: var(--accent-hover);
       font-size: 0.825rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
     h1 {
-      font-size: 2.75rem;
+      font-size: 3rem;
       font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      background: linear-gradient(135deg, #ffffff 40%, #a5b4fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .lead {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 680px;
-      margin: 0 auto;
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      max-width: 720px;
+      margin: 0 auto 16px auto;
       font-weight: 400;
+      line-height: 1.6;
     }
 
+    .article-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--text-dim);
+    }
+
+    .article-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Cards */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 32px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5);
+      border-radius: 24px;
+      padding: 36px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .card:hover {
-      border-color: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.15);
     }
 
-    .card-title {
-      font-size: 1.35rem;
+    h2.card-title {
+      font-size: 1.5rem;
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 20px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 14px;
     }
 
-    .card-title svg {
-      width: 24px;
-      height: 24px;
+    h2.card-title svg {
+      width: 26px;
+      height: 26px;
       color: var(--accent-hover);
     }
 
-    .highlight-box {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(147, 51, 234, 0.05) 100%);
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 20px;
-      margin: 16px 0;
-      color: #e5e7eb;
-      font-size: 1.05rem;
-      font-style: italic;
+    h3.section-heading {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin: 24px 0 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .steps-container {
+    p {
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      font-size: 1.025rem;
+    }
+
+    /* Highlight box */
+    .quote-box {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(147, 51, 234, 0.06) 100%);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 24px;
+      margin: 20px 0;
+      color: #f1f5f9;
+      font-size: 1.15rem;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* Steps & Lists */
+    .step-grid {
       display: flex;
       flex-direction: column;
       gap: 16px;
-      margin-top: 16px;
+      margin: 20px 0;
     }
 
-    .step-item {
-      display: flex;
-      gap: 16px;
+    .step-card {
       background: var(--step-bg);
-      padding: 18px 20px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      gap: 18px;
       align-items: flex-start;
     }
 
-    .step-number {
-      background: var(--accent);
+    .step-num {
+      background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 100%);
       color: #ffffff;
-      font-weight: 700;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
+      font-weight: 800;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.875rem;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .step-content strong {
-      display: block;
-      font-size: 1.05rem;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .step-content p {
       font-size: 0.95rem;
-      color: var(--text-muted);
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px var(--accent-glow);
     }
 
-    .workflow-chain {
+    .step-body h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .step-body p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .pipeline {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
     }
 
-    .wf-badge {
-      background: rgba(255, 255, 255, 0.06);
-      padding: 4px 10px;
-      border-radius: 6px;
-      color: #cbd5e1;
+    .pipeline-node {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: #e2e8f0;
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .wf-arrow {
-      color: var(--accent);
+    .pipeline-arrow {
+      color: var(--accent-hover);
       font-weight: bold;
     }
 
-    .notes-list {
-      list-style: none;
+    /* Feature Grid */
+    .feature-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .feature-card:hover {
+      background: rgba(99, 102, 241, 0.06);
+      border-color: rgba(99, 102, 241, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .feature-card h4 {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+
+    /* Permission Table */
+    .table-container {
+      overflow-x: auto;
+      margin: 20px 0;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
+      padding: 14px 18px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .badge-auto { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+    .badge-review { background: rgba(234, 179, 8, 0.15); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.3); }
+    .badge-full { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+    /* Related Notes */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
     }
 
     .note-link {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
+      gap: 12px;
+      padding: 14px 18px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 10px;
+      border-radius: 12px;
       color: #e2e8f0;
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 500;
       transition: all 0.2s ease;
     }
 
     .note-link:hover {
-      background: rgba(99, 102, 241, 0.12);
+      background: rgba(99, 102, 241, 0.14);
       border-color: var(--accent-hover);
       color: #ffffff;
       transform: translateX(4px);
     }
 
     .note-link svg {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       color: var(--accent-hover);
       flex-shrink: 0;
     }
 
+    /* Footer & Meta */
     .meta-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 18px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 10px;
     }
 
     .tags-container {
@@ -249,160 +386,267 @@
     }
 
     .tag-item {
-      font-size: 0.8rem;
+      font-size: 0.825rem;
       color: #94a3b8;
       background: rgba(255, 255, 255, 0.05);
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
       font-family: 'JetBrains Mono', monospace;
     }
 
     .source-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: 10px;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 100%);
       color: #ffffff;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: 600;
       text-decoration: none;
-      box-shadow: 0 4px 14px var(--accent-glow);
+      box-shadow: 0 4px 16px var(--accent-glow);
       transition: all 0.2s ease;
     }
 
     .source-btn:hover {
       background: linear-gradient(135deg, var(--accent-hover) 0%, #6366f1 100%);
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px var(--accent-glow);
+      box-shadow: 0 8px 24px var(--accent-glow);
     }
 
     footer {
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       color: var(--text-dim);
-      padding-top: 16px;
+      padding: 24px 0 10px 0;
     }
 
     @media (max-width: 640px) {
-      h1 {
-        font-size: 2rem;
-      }
-      .card {
-        padding: 24px 18px;
-      }
-      .notes-list {
-        grid-template-columns: 1fr;
-      }
+      h1 { font-size: 2.2rem; }
+      .card { padding: 24px 18px; }
+      .notes-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <div class="container">
+    <!-- Header -->
     <header>
       <div class="badge-pill">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        AI Developer Guide
+        AI Developer Guide &amp; Masterclass
       </div>
       <h1>A Beginner’s Guide to Codex</h1>
-      <p class="lead">OpenAI’s Codex is now on Windows — and it might just be the most powerful AI coding agent you’ve never used.</p>
+      <p class="lead">OpenAI’s Codex has landed on Windows — and it might just be the most powerful, frictionless AI coding agent you’ve never used.</p>
+      
+      <div class="article-meta">
+        <span><svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg> By @wl8380</span>
+        <span>•</span>
+        <span><svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> 5 min read</span>
+        <span>•</span>
+        <span><svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Windows Native Edition</span>
+      </div>
     </header>
 
-    <section class="card">
+    <!-- Overview Section -->
+    <article class="card">
       <h2 class="card-title">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        Key Ideas &amp; Capabilities
+        Overview: The Paradigm Shift
       </h2>
 
-      <div class="highlight-box">
+      <div class="quote-box">
         &ldquo;Picture this: you just talk to your computer, and it builds things for you. Not a chatbot. Not autocomplete. A full-blown AI agent that can read your files, write code, run commands, and even connect to your favourite tools.&rdquo;
       </div>
 
-      <p style="color: var(--text-muted); margin-bottom: 20px;">
-        That’s OpenAI Codex — and it just landed on Windows. No command lines, no package managers, no setup headaches. Codex installs just like any other Windows app.
+      <p>
+        For years, developer AI was constrained to two extremes: passive chat windows where you copy-pasted snippets back and forth, or simple inline autocompletions that only guessed your next line of code.
       </p>
+      <p>
+        <strong>OpenAI Codex on Windows breaks this mold.</strong> It operates as an autonomous, persistent pair programmer directly on your filesystem. It understands your project context, invokes command-line tools, executes tests, and manages dependencies—all while staying under your full supervision.
+      </p>
+    </article>
 
-      <div class="steps-container">
-        <div class="step-item">
-          <div class="step-number">1</div>
-          <div class="step-content">
-            <strong>Install Codex from the Microsoft Store</strong>
-            <p>Get started with a single-click native installation on Windows.</p>
-            <div class="workflow-chain">
-              <span class="wf-badge">Open Microsoft Store</span>
-              <span class="wf-arrow">&rarr;</span>
-              <span class="wf-badge">Search &ldquo;Codex&rdquo;</span>
-              <span class="wf-arrow">&rarr;</span>
-              <span class="wf-badge">Click Get</span>
-              <span class="wf-arrow">&rarr;</span>
-              <span class="wf-badge">Sign in with OpenAI</span>
-              <span class="wf-arrow">&rarr;</span>
-              <span class="wf-badge" style="background: rgba(99,102,241,0.25); color: #a5b4fc; border-color: var(--accent);">You’re In!</span>
+    <!-- Step 1 & 2: Getting Started -->
+    <article class="card">
+      <h2 class="card-title">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        Getting Started on Windows
+      </h2>
+
+      <div class="step-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Install Codex from the Microsoft Store</h4>
+            <p>No command lines, no package managers, no environment setup headaches. Codex installs just like any native Windows app.</p>
+            <div class="pipeline">
+              <span class="pipeline-node">Open Microsoft Store</span>
+              <span class="pipeline-arrow">&rarr;</span>
+              <span class="pipeline-node">Search &ldquo;Codex&rdquo;</span>
+              <span class="pipeline-arrow">&rarr;</span>
+              <span class="pipeline-node">Click Get</span>
+              <span class="pipeline-arrow">&rarr;</span>
+              <span class="pipeline-node">Sign in with OpenAI</span>
+              <span class="pipeline-arrow">&rarr;</span>
+              <span class="pipeline-node" style="background: rgba(99,102,241,0.25); color: #a5b4fc; border-color: var(--accent);">You&rsquo;re Ready!</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="card">
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Set Up Your First Workspace</h4>
+            <p>Codex uses local Windows folders as workspaces. Simply open the app, click <strong>&ldquo;Add New Project&rdquo;</strong>, and select any folder on your computer. Codex indexes the codebase and establishes an active working context instantly.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Core Superpowers -->
+    <article class="card">
+      <h2 class="card-title">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+        Codex Superpowers &amp; Architecture
+      </h2>
+
+      <p>What makes Codex fundamentally different from regular AI assistants? Three architectural features:</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🧠</span>
+          <h4>Persistent Memory</h4>
+          <p>Maintains a dedicated memory directory (<code>~/.codex/memories/</code>) to remember your style guides, conventions, architectural patterns, and personal preferences across all conversations.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">🔌</span>
+          <h4>Plugins &amp; @mentions</h4>
+          <p>Connect external tools, databases, and dev services. Easily invoke specialized actions and tools directly inside your chat using simple <code>@mention</code> syntax.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">📦</span>
+          <h4>Reusable Skills</h4>
+          <p>Once you build a successful multi-step workflow, turn it into a portable skill (<code>SKILL.md</code>) that Codex or other AI agents can recall and execute on demand.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">🌐</span>
+          <h4>Browser Integration</h4>
+          <p>Integrates with your browser via companion extensions to safely automate web tasks—like updating dashboards or scraping records—using your active logged-in sessions without exposing passwords.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Permission Levels -->
+    <article class="card">
+      <h2 class="card-title">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        Permissions &amp; Safety Guardrails
+      </h2>
+
+      <p>You stay in total control of what the agent can and cannot do on your machine through three intuitive permission tiers:</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Permission Level</th>
+              <th>How It Operates</th>
+              <th>Recommended For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge-status badge-auto">Default (Auto)</span></td>
+              <td>Reads files freely, but always prompts you for explicit confirmation before executing terminal commands or making destructive changes.</td>
+              <td><strong>Beginners &amp; Daily Work</strong> (Recommended)</td>
+            </tr>
+            <tr>
+              <td><span class="badge-status badge-review">Full Review</span></td>
+              <td>Prompts you to approve every single action and file diff individually before anything runs.</td>
+              <td><strong>Learning &amp; Sensitive Repositories</strong></td>
+            </tr>
+            <tr>
+              <td><span class="badge-status badge-full">Full Access</span></td>
+              <td>Runs commands and writes code autonomously in rapid flow without prompting.</td>
+              <td><strong>Power Users in Sandboxed Environments</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Free Model Access -->
+    <article class="card">
+      <h2 class="card-title">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Model Access &amp; Pricing
+      </h2>
+
+      <p>
+        One of the biggest perks of Codex on Windows is its generous access model. OpenAI provides <strong>free, rolling access</strong> to its latest flagship frontier models (such as GPT-5.5 / Codex Next). 
+      </p>
+      <p>
+        Usage allocations reset on a clean weekly schedule, giving you high-reasoning intelligence for your weekend builds and daily coding without immediate API credit stress.
+      </p>
+    </article>
+
+    <!-- Related Knowledge Base Notes -->
+    <article class="card">
       <h2 class="card-title">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
         Related Knowledge Base Notes
       </h2>
 
-      <ul class="notes-list">
-        <li>
-          <a class="note-link" href="#">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            How to Build a Writing Agent in OpenCode
-          </a>
-        </li>
-        <li>
-          <a class="note-link" href="#">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            Meet OpenCode — Dev Work While You Grab Coffee
-          </a>
-        </li>
-        <li>
-          <a class="note-link" href="#">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            Building a Master Agent That Orchestrates Ecosystems
-          </a>
-        </li>
-        <li>
-          <a class="note-link" href="#">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            How to Use Skills in OpenCode for Trading Tools
-          </a>
-        </li>
-        <li>
-          <a class="note-link" href="#">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            How I Taught an AI Agent to Pick My Stocks
-          </a>
-        </li>
-        <li>
-          <a class="note-link" href="#">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            Your AI Coding Assistant Just Got a Memory
-          </a>
-        </li>
-      </ul>
+      <div class="notes-grid">
+        <a class="note-link" href="#">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          How to Build a Writing Agent in OpenCode
+        </a>
+        <a class="note-link" href="#">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Meet OpenCode — Dev Work While You Grab Coffee
+        </a>
+        <a class="note-link" href="#">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Building a Master Agent That Orchestrates Ecosystems
+        </a>
+        <a class="note-link" href="#">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          How to Use Skills in OpenCode for Trading Tools
+        </a>
+        <a class="note-link" href="#">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          How I Taught an AI Agent to Pick My Stocks
+        </a>
+        <a class="note-link" href="#">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Your AI Coding Assistant Just Got a Memory
+        </a>
+      </div>
 
-      <div class="meta-row" style="margin-top: 24px;">
+      <!-- Tags & Original Source -->
+      <div class="meta-row">
         <div class="tags-container">
           <span class="tag-item">#ai</span>
           <span class="tag-item">#ai-tools</span>
           <span class="tag-item">#python</span>
+          <span class="tag-item">#codex</span>
+          <span class="tag-item">#windows</span>
+          <span class="tag-item">#agentic-coding</span>
         </div>
         <a href="https://medium.com/@wl8380/a-beginners-guide-to-codex-4221146deb78" target="_blank" rel="noopener noreferrer" class="source-btn">
           Read Original on Medium &nearr;
         </a>
       </div>
-    </section>
+    </article>
 
+    <!-- Footer -->
     <footer>
       Published via Obsidian Vault Knowledge Base &amp; GitHub Pages
     </footer>
